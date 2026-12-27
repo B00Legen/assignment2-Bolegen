@@ -1,7 +1,9 @@
 import express from "express";
+import tasksRouter from "./routes/tasks.routes.js";
 
 const app = express();
 
-app.
+app.use(express.json());
+api.use("/api/tasks", tasksRouter);
 
 export default app;
