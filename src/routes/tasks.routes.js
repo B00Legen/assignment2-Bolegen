@@ -1,12 +1,13 @@
 import express from "express";
+import * as tasks from "../controllers/tasks.controller.js";
 
 const router = express.Router();
 
-router.get("/", getAllTasks);
-router.get("/:id", getTaskById);
-router.post("/", createTask);
-router.put("/:id", updateTask);
-router.patch("/:id", patchTask);
-router.delete("/:id", deleteTask);
+router.get("/", tasks.list);
+router.get("/:id", tasks.getById);
+router.post("/", tasks.create);
+router.put("/:id", tasks.update);
+router.patch("/:id", tasks.patch);
+router.delete("/:id", tasks.delete);
 
 export default router;
