@@ -4,11 +4,25 @@ import { validate, validatePatch } from '../middleware/validate.js';
 
 const router = express.Router();
 
-router.get('/', tasks.list);
-router.get('/:id', tasks.getById);
-router.post('/', validate, tasks.create);
-router.put('/:id', validate, tasks.update);
-router.patch('/:id', validatePatch, tasks.patch);
-router.delete('/:id', tasks.delete);
+router.route('/')
+	  .get(tasks.getAll)
+	  .post(validate, tasks.create)
+	  .all((req, res) => {
+		res
+			.set('Allow', 'GET, POST')
+			.status(405)
+			.json({ error: 'Method Not Allowed' });
+		});
+router.route('/:id')
+	  .get(tasks.getById)
+	  .put(validate, tasks.update)
+	  .patch(validatePatch, tasks.patch)
+	  .delete(tasks.remove)
+	  .all((req, res) => {
+		res
+			.set('Allow', 'GET, PUT, PATCH, DELETE')
+			.status(405)
+			.json({ error: 'Method Not Allowed' });
+		});
 
 export default router;
